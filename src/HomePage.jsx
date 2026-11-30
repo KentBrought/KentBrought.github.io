@@ -65,53 +65,6 @@ function TimelineMediaPair({ logo, logoAlt, screenshot, screenshotAlt, reverse =
 
 export default function HomePage() {
   const [hasScrolled, setHasScrolled] = useState(false);
-  const headerNameRef = useRef(null);
-  const headerGlowRef = useRef(null);
-
-  useEffect(() => {
-    const title = headerNameRef.current;
-    const glow = headerGlowRef.current;
-    if (!title || !glow) return undefined;
-
-    const shimmerFrames = [
-      { backgroundPosition: '100% 50%', offset: 0 },
-      { backgroundPosition: '100% 50%', offset: 0.35 },
-      { backgroundPosition: '50% 50%', offset: 0.55 },
-      { backgroundPosition: '0% 50%', offset: 0.75 },
-      { backgroundPosition: '0% 50%', offset: 1 },
-    ];
-    const shimmerTiming = {
-      duration: 10000,
-      iterations: Infinity,
-      easing: 'linear',
-    };
-
-    const shimmer = title.animate(
-      shimmerFrames,
-      shimmerTiming,
-    );
-    const glowSweep = glow.animate(
-      [
-        ...shimmerFrames,
-      ],
-      shimmerTiming,
-    );
-
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const syncMotion = () => {
-      for (const animation of [shimmer, glowSweep]) {
-        if (motion.matches) animation.pause();
-        else animation.play();
-      }
-    };
-    syncMotion();
-    motion.addEventListener('change', syncMotion);
-    return () => {
-      motion.removeEventListener('change', syncMotion);
-      shimmer.cancel();
-      glowSweep.cancel();
-    };
-  }, []);
 
   useEffect(() => {
     const updateHeader = () => setHasScrolled(window.scrollY > 16);
@@ -208,8 +161,8 @@ export default function HomePage() {
     <main>
       <header className={`site-header${hasScrolled ? ' site-header--scrolled' : ''}`}>
         <a href="#" className="site-header__name">
-          <span ref={headerNameRef} className="site-header__label">KENT BROUGHT</span>
-          <span ref={headerGlowRef} className="site-header__glow" aria-hidden="true">KENT BROUGHT</span>
+          <span className="site-header__label">KENT BROUGHT</span>
+          <span className="site-header__glow" aria-hidden="true">KENT BROUGHT</span>
         </a>
       </header>
 
@@ -510,7 +463,7 @@ export default function HomePage() {
                           </div>
                       </div>
 
-<div className="experience-item paired-media-item">
+<div className="experience-item paired-media-item robotics-preview">
                           <TimelineMediaPair
                               logo="robotics_logo.webp"
                               logoAlt="MIT Robotics"

@@ -144,7 +144,7 @@
             color: transparent;
             background-color: transparent;
             background-position: 100% 50%;
-            background-size: 250% 100%;
+            background-size: 220% 100%;
             background-repeat: no-repeat;
             background-clip: text;
             -webkit-background-clip: text;
@@ -152,7 +152,7 @@
         }
 
         .site-header__label {
-            background-image: linear-gradient(105deg, #9f9f9f 0%, #9f9f9f 45%, #d8d8d8 48%, #ffffff 50%, #d8d8d8 52%, #9f9f9f 55%, #9f9f9f 100%);
+            background-image: linear-gradient(105deg, #9f9f9f 0%, #9f9f9f 39%, #e5e5e5 46%, #ffffff 50%, #e5e5e5 54%, #9f9f9f 61%, #9f9f9f 100%);
         }
 
         .site-header__glow {
@@ -161,6 +161,18 @@
             background-image: linear-gradient(105deg, transparent 0%, transparent 47%, rgba(255, 255, 255, 0.72) 49%, #fff 50%, rgba(255, 255, 255, 0.72) 51%, transparent 53%, transparent 100%);
             filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.92)) drop-shadow(0 0 9px rgba(255, 255, 255, 0.48));
             pointer-events: none;
+        }
+
+        @keyframes name-glisten {
+            from { background-position: 100% 50%; }
+            65%, to { background-position: 0% 50%; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .site-header__label,
+            .site-header__glow {
+                animation: name-glisten 3.2s linear infinite;
+            }
         }
 
         /* Social Media Icons */
@@ -598,6 +610,25 @@
             box-shadow:
                 0 0 10px rgba(255, 255, 255, 0.2),
                 0 0 24px rgba(255, 255, 255, 0.08);
+        }
+
+        .robotics-preview .item-media-pair__screenshot video {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            max-height: none;
+        }
+
+        @media (min-width: 769px) {
+            .paired-media-item.robotics-preview {
+                grid-template-columns: 112px minmax(0, 1fr) minmax(0, 50%) !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .robotics-preview .item-media-pair__screenshot video {
+                width: calc(100% + 1.5rem);
+                max-width: none;
+            }
         }
 
         .item-image {
