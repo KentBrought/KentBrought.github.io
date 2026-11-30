@@ -2523,3 +2523,70 @@
   50% { opacity: 1; transform: translateY(-75px) translateX(calc(var(--random-x, 0px) * 0.5)) rotate(360deg) scale(0.8); }
   100% { transform: translateY(-150px) translateX(var(--random-x, 0px)) rotate(720deg) scale(0.3); opacity: 0; }
 }
+
+.timeline-group {
+    position: relative;
+    z-index: 1;
+    margin-block: clamp(4rem, 8vw, 8rem);
+    padding-block: clamp(2rem, 4vw, 4rem);
+    border-block: 1px solid #ffffff24;
+}
+
+.timeline-group > h2,
+.timeline-group #maclea-heading {
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    line-height: 1.12;
+}
+
+.timeline-group > h2 {
+    margin-bottom: clamp(2rem, 4vw, 4rem);
+}
+
+.timeline-group > :last-child,
+.timeline .kayber-branch {
+    margin-bottom: 0;
+}
+
+.timeline-group > :last-child::after,
+.timeline .kayber-branch::after {
+    content: none;
+}
+
+.kayber-branch {
+    grid-column: 1 / -1;
+    border-top: 1px solid #ffffff24;
+    padding-top: clamp(2rem, 4vw, 4rem);
+}
+
+.honors-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.honors-list li {
+    display: grid;
+    grid-template-columns: clamp(3rem, 7vw, 5rem) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding-block: 1.15rem;
+}
+
+.honors-list li + li {
+    border-top: 1px solid #ffffff18;
+}
+
+.honors-list img {
+    width: 100%;
+    height: clamp(3rem, 7vw, 5rem);
+    object-fit: contain;
+}
+
+.honors-list h3 {
+    font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+}
+
+.honors-list p {
+    color: var(--text-secondary);
+    margin-top: .3rem;
+}

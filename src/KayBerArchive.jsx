@@ -14,7 +14,7 @@ const links = [
   ['Google Play', 'https://play.google.com/store/apps/details?id=com.kaybermobile'],
 ];
 
-export default function KayBerArchive() {
+export default function KayBerArchive({ children }) {
   return (
     <article className="project-item kayber-archive" id="kayber" aria-labelledby="kayber-heading">
       <div className="kayber-story">
@@ -34,6 +34,7 @@ export default function KayBerArchive() {
           <a href="https://www.tiktok.com/@kayberofficial" target="_blank" rel="noreferrer">TikTok</a>
         </nav>
       } />
+      {children}
     </article>
   );
 }
