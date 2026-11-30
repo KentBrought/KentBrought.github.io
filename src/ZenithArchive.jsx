@@ -23,14 +23,14 @@ export default function ZenithArchive() {
         </header>
         <dl className="zenith-impact">
           <div><dt>Unique players</dt><dd>1,000+</dd></div>
-          <div><dt>Volunteer staff</dt><dd>12</dd></div>
+          <div><dt>Staff members</dt><dd>12</dd></div>
         </dl>
-        <p className="zenith-description">I created and ran a Minecraft world where players could build towns, fly airships, and fight over kingdoms. I designed levels, wrote custom Java add-ons, led the volunteer team, and worked with advertisers to bring new players into the world.</p>
+        <p className="zenith-description">I created and ran a Minecraft world where players could build towns, fly airships, and fight over kingdoms. I designed levels, wrote custom Java add-ons, led the staff, and worked with advertisers to bring new players into the world.</p>
         <nav className="project-links zenith-links" aria-label="Zenith archive links">
           {links.map(([name, url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}</a>)}
         </nav>
       </div>
-      <ShortsGallery project="zenith" clips={clips} />
+      <ShortsGallery project="zenith" heading="Promotional videos" clips={clips} />
     </article>
   );
 }

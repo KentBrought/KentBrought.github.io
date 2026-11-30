@@ -14,7 +14,7 @@ const links = [
   ['Google Play', 'https://play.google.com/store/apps/details?id=com.kaybermobile'],
 ];
 
-export default function KayBerArchive({ children }) {
+export default function KayBerArchive() {
   return (
     <article className="project-item kayber-archive" id="kayber" aria-labelledby="kayber-heading">
       <div className="kayber-story">
@@ -28,13 +28,26 @@ export default function KayBerArchive({ children }) {
         </nav>
       </div>
       <img className="kayber-screen" src="/kayber_screenshot.webp" alt="KayBer’s discussion feed on the web" loading="lazy" />
-      <ShortsGallery project="kayber" clips={kayberClips} links={
+      <ShortsGallery heading="Promotional videos" project="kayber" clips={kayberClips} links={
         <nav className="project-links kayber-links" aria-label="KayBer channels">
           <a href="https://www.youtube.com/@KayBerOfficial" target="_blank" rel="noreferrer">YouTube</a>
           <a href="https://www.tiktok.com/@kayberofficial" target="_blank" rel="noreferrer">TikTok</a>
         </nav>
       } />
-      {children}
+      <section className="kayber-offshoot" aria-labelledby="yapclap-title">
+        <div>
+          <p className="collection-label">KayBer spin-off</p>
+          <h4 className="branch-heading" id="yapclap-title"><img src="/yapclap_logo.webp" alt="" loading="lazy" />YapClap</h4>
+          <p className="item-meta">Jun 2025 – Dec 2025</p>
+          <p>KayBer users wanted both the anonymous discussion board and a way to meet people face to face. We gave video chat its own home in YapClap so people could choose either experience.</p>
+          <p>I built the matching and video calls with WebRTC, React, React Native, and Socket.IO, with TURN/STUN fallback. On-device moderation used YOLOv8 and a custom classifier to block explicit content before transmission.</p>
+          <nav className="project-links" aria-label="YapClap links">
+            <a href="https://web.archive.org/web/20251212051322/https://yapclap.com/" target="_blank" rel="noreferrer">View archive</a>
+            <a href="https://www.youtube.com/@YapClapSocial" target="_blank" rel="noreferrer">YouTube</a>
+          </nav>
+        </div>
+        <img className="yapclap-screen" width="1433" height="1098" src="/yapclap_screenshot.webp" alt="YapClap video-chat interface" loading="lazy" />
+      </section>
     </article>
   );
 }

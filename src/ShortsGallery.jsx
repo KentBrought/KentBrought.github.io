@@ -2,7 +2,7 @@ import { useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import videoStats from './video-views.json';
 
-export default function ShortsGallery({ project, clips, links }) {
+export default function ShortsGallery({ project, clips, links, heading }) {
   const titleId = useId();
   const dialog = useRef(null);
   const [selected, select] = useState(null);
@@ -15,6 +15,7 @@ export default function ShortsGallery({ project, clips, links }) {
   return (
     <>
       <div className="zenith-films">
+        {heading && <h4 className="collection-label">{heading}</h4>}
         <div className="zenith-reel">
           {clips.map(clip => (
             <button key={clip.id} type="button" onClick={() => open(clip)} aria-label={`Play ${clip.title}, ${videoStats[clip.id].views.toLocaleString("en-US")} views`} aria-haspopup="dialog">
