@@ -22,6 +22,13 @@
 }
 
 @media (min-width: 769px) {
+    .timeline .container {
+        container-type: inline-size;
+        --content-inset: max(1.5cqi, calc(50cqi - 37rem));
+    }
+    .timeline .container > :where(.experience-item, .project-item, .timeline-group, .robot-story) {
+        padding-inline: var(--content-inset);
+    }
     /* Keep every role on the same left edge, with its copy below the title. */
     .timeline .container > :is(.experience-item:not(.paired-media-item), .project-item--ruffcut) {
         grid-template-columns: auto minmax(0,1fr);
@@ -99,6 +106,8 @@
 .research-origin .award-backdrop { position: absolute; inset: 0 0 auto; z-index: -1; }
 @media (min-width: 769px) {
     .research-origin { padding-left: 45%; }
+    /* The research photo is nested inside the inset MacLea section. */
+    .research-origin .award-backdrop { inset-inline: calc(-1 * var(--content-inset)); }
 }
 .research-origin h3, .research-origin p:not([class]) { max-width: 54ch; }
 .research-origin h3 { font-size: clamp(1.2rem,1.65vw,1.5rem); line-height: 1.3; }
