@@ -281,8 +281,7 @@ export default function HomePage() {
                       </div>
                   </div>
 
-                  <section className="timeline-group" aria-labelledby="mit-projects-heading">
-                      <h2 id="mit-projects-heading">MIT Projects</h2>
+                  <section className="timeline-group" aria-label="MIT class projects">
                       <div className="project-item paired-media-item paired-media-item--right">
                           <TimelineMediaPair
                               logo="/timeline/block-code-draw-logo.svg"
@@ -428,6 +427,7 @@ export default function HomePage() {
                           </div>
                       </div>
 
+                      <div className="award-backdrop award-backdrop--urop" aria-hidden="true" />
                       <div className="experience-item experience-item--urop">
                           <div className="item-image item-image--flat item-image--glow">
                               <img src="urop_logo.webp" alt="Computer Vision Research" loading="lazy" decoding="async" />
@@ -492,7 +492,6 @@ export default function HomePage() {
                   <div className="section-backdrop section-backdrop--origins" aria-hidden="true"></div>
 
                   <section className="timeline-group" aria-labelledby="school-it-heading">
-                      <h2 id="school-it-heading">School IT</h2>
                       <div className="experience-item paired-media-item paired-media-item--right">
                           <TimelineMediaPair
                               logo="boe_logo.webp"
@@ -503,7 +502,7 @@ export default function HomePage() {
                               logoLarge
                           />
                           <div className="item-content">
-                              <h3>Technology Support Specialist</h3>
+                              <h3 id="school-it-heading">Technology Support Specialist</h3>
                               <div className="item-meta">Jun 2021 – Aug 2022</div>
                               <ul>
                                   <li>Was responsible for documenting all work in an online system, ordering and returning equipment, testing all units, imaging new laptops and desktops, activating Chromebooks, and delivering and setting them up in schools</li>
@@ -537,7 +536,7 @@ export default function HomePage() {
                   <section className="timeline-group" aria-labelledby="honors-heading">
                       <h2 id="honors-heading">Honors &amp; Certifications</h2>
                       <ul className="honors-list">
-                          <li>
+                          <li className="honor-with-photo honor-with-photo--certificate">
                               <img src="certificate-merit.webp" alt="" loading="lazy" />
                               <div>
                                   <h3>Georgia Certificate of Merit Award</h3>
@@ -549,7 +548,7 @@ export default function HomePage() {
                                   <h3>NOCTI Certification in Computer Programming</h3>
                               </div>
                           </li>
-                          <li>
+                          <li className="honor-with-photo honor-with-photo--ghp">
                               <img src="ghp_logo.webp" alt="" loading="lazy" />
                               <div>
                                   <h3>Governor's Honors Program</h3>
@@ -562,7 +561,7 @@ export default function HomePage() {
                                   <h3>#1 at CCHS in the AMC 10</h3>
                               </div>
                           </li>
-                          <li>
+                          <li className="honor-with-photo honor-with-photo--mos">
                               <img src="microsoft-office.webp" alt="" loading="lazy" />
                               <div>
                                   <h3>Microsoft Office Master Specialist</h3>

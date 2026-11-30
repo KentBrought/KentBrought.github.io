@@ -2559,12 +2559,12 @@
     position: relative;
     z-index: 1;
     margin-block: clamp(4rem, 8vw, 8rem);
-    padding-block: clamp(2rem, 4vw, 4rem);
-    border-block: 1px solid #ffffff24;
+    padding: 0;
 }
 
 .timeline-group > h2,
-.timeline-group #maclea-heading {
+.timeline-group #maclea-heading,
+.timeline-group #school-it-heading {
     font-size: clamp(2.2rem, 4vw, 3.8rem);
     line-height: 1.12;
 }
@@ -2578,15 +2578,14 @@
     margin-bottom: 0;
 }
 
-.timeline-group > :last-child::after,
+.timeline-group > .experience-item::after,
+.timeline-group > .project-item::after,
 .timeline .kayber-branch::after {
     content: none;
 }
 
 .kayber-branch {
     grid-column: 1 / -1;
-    border-top: 1px solid #ffffff24;
-    padding-top: clamp(2rem, 4vw, 4rem);
 }
 
 .honors-list {
@@ -2603,8 +2602,48 @@
     padding-block: 1.15rem;
 }
 
-.honors-list li + li {
-    border-top: 1px solid #ffffff18;
+.timeline-group > :is(.experience-item, .project-item):not(:last-child) {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.honor-with-photo {
+    position: relative;
+    isolation: isolate;
+}
+
+.honor-with-photo::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(52%, 34rem);
+    height: 165%;
+    background: var(--honor-photo) center / cover no-repeat;
+    filter: grayscale(.8);
+    opacity: .7;
+    mask-image: radial-gradient(ellipse closest-side, #000 20%, transparent 100%);
+    pointer-events: none;
+}
+
+.honor-with-photo--certificate {
+    --honor-photo: url('/certificate-merit-bg.webp');
+}
+
+.honor-with-photo--ghp {
+    --honor-photo: url('/governors-honors-bg.webp');
+}
+
+.honor-with-photo--mos {
+    --honor-photo: url('/microsoft-office-bg.webp');
+}
+
+@media (max-width: 768px) {
+    .honor-with-photo::before {
+        width: 64%;
+        opacity: .42;
+    }
 }
 
 .honors-list img {
