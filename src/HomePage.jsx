@@ -163,11 +163,8 @@ export default function HomePage() {
     <main>
       <header className={`site-header${hasScrolled ? ' site-header--scrolled' : ''}`}>
         <a href="#" className="site-header__name" aria-label="Kent Brought" onClick={() => setNameReplay(count => count + 1)}>
-          <span key={nameReplay} className="site-header__wordmark" aria-hidden="true" data-replay={nameReplay > 0}>
-            {Array.from('KENT BROUGHT', (letter, index) => (
-              <span key={index} className="site-header__letter" style={{ '--letter-index': index }}>{letter}</span>
-            ))}
-            <span className="site-header__spark" />
+          <span key={nameReplay} className="site-header__wordmark" aria-hidden="true" data-name="KENT BROUGHT">
+            <span className="site-header__word">KENT</span>{' '}<span className="site-header__word">BROUGHT</span>
           </span>
         </a>
       </header>
