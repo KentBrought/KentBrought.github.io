@@ -161,9 +161,12 @@ export default function HomePage() {
   return (
     <main>
       <header className={`site-header${hasScrolled ? ' site-header--scrolled' : ''}`}>
-        <a href="#" className="site-header__name">
-          <span className="site-header__label">KENT BROUGHT</span>
-          <span className="site-header__glow" aria-hidden="true">KENT BROUGHT</span>
+        <a href="#" className="site-header__name" aria-label="Kent Brought">
+          <span aria-hidden="true">
+            {Array.from('KENT BROUGHT', (letter, index) => (
+              <span key={index} className="site-header__letter" style={{ '--letter-index': index }}>{letter}</span>
+            ))}
+          </span>
         </a>
       </header>
 

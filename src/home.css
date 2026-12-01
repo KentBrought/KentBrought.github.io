@@ -136,42 +136,25 @@
             line-height: 1;
             letter-spacing: 0.08em;
             text-decoration: none;
-        }
-
-        .site-header__label,
-        .site-header__glow {
-            display: block;
-            color: transparent;
-            background-color: transparent;
-            background-position: 100% 50%;
-            background-size: 220% 100%;
-            background-repeat: no-repeat;
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .site-header__label {
-            background-image: linear-gradient(105deg, #9f9f9f 0%, #9f9f9f 39%, #e5e5e5 46%, #ffffff 50%, #e5e5e5 54%, #9f9f9f 61%, #9f9f9f 100%);
-        }
-
-        .site-header__glow {
-            position: absolute;
-            inset: 0;
-            background-image: linear-gradient(105deg, transparent 0%, transparent 47%, rgba(255, 255, 255, 0.72) 49%, #fff 50%, rgba(255, 255, 255, 0.72) 51%, transparent 53%, transparent 100%);
-            filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.92)) drop-shadow(0 0 9px rgba(255, 255, 255, 0.48));
-            pointer-events: none;
+            white-space: nowrap;
+            color: #e6e1d7;
         }
 
         @keyframes name-glisten {
-            from { background-position: 100% 50%; }
-            65%, to { background-position: 0% 50%; }
+            0%, 40%, 100% {
+                color: #aaa69e;
+                text-shadow: none;
+            }
+            14%, 20% {
+                color: #fff;
+                text-shadow: 0 0 2px #fff, 0 0 7px #ffe1a3, 0 0 13px #ffd17b99;
+            }
         }
 
         @media (prefers-reduced-motion: no-preference) {
-            .site-header__label,
-            .site-header__glow {
-                animation: name-glisten 3.2s linear infinite;
+            .site-header__letter {
+                animation: name-glisten 2.8s ease-in-out infinite both;
+                animation-delay: calc(var(--letter-index) * 100ms - 280ms);
             }
         }
 
