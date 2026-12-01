@@ -75,10 +75,13 @@ function drawNameEffect(remaining, previous) {
 }
 
 function HeaderNameHighlight() {
-  const [{ effect, remaining }, setPass] = useState(() => drawNameEffect(nameEffects));
+  const [{ effect, remaining }, setPass] = useState({ effect: null, remaining: nameEffects });
   const pauseTimer = useRef(null);
 
-  useEffect(() => () => window.clearTimeout(pauseTimer.current), []);
+  useEffect(() => {
+    pauseTimer.current = window.setTimeout(() => setPass(drawNameEffect(nameEffects)), 6000);
+    return () => window.clearTimeout(pauseTimer.current);
+  }, []);
 
   function queueNextEffect(event) {
     // The sweep and pulse finish on the wordmark. Text highlights finish on its last letter.
