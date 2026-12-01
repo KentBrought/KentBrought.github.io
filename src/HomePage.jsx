@@ -64,6 +64,35 @@ function TimelineMediaPair({ logo, logoAlt, screenshot, screenshotAlt, reverse =
   );
 }
 
+const headerName = 'KENT BROUGHT';
+const nameEffects = ['silver', 'letters', 'amber'];
+
+function HeaderNameHighlight() {
+  const [effectIndex, setEffectIndex] = useState(0);
+  const pauseTimer = useRef(null);
+
+  useEffect(() => () => window.clearTimeout(pauseTimer.current), []);
+
+  function queueNextEffect(event) {
+    // Sweeps finish on the wordmark; the letter pass finishes on its last letter.
+    if (event.target !== event.currentTarget && event.target !== event.currentTarget.lastElementChild) return;
+
+    const pauseMs = 1200 + Math.random() * 2400;
+    pauseTimer.current = window.setTimeout(() => {
+      setEffectIndex(index => (index + 1) % nameEffects.length);
+    }, pauseMs);
+  }
+
+  return (
+    <span className="site-header__wordmark" aria-hidden="true" data-name={headerName}
+      data-effect={nameEffects[effectIndex]} onAnimationEnd={queueNextEffect}>
+      {Array.from(headerName, (letter, index) => letter === ' ' ? ' ' : (
+        <span key={index} className="site-header__letter" style={{ '--letter-index': index }}>{letter}</span>
+      ))}
+    </span>
+  );
+}
+
 export default function HomePage() {
   const [hasScrolled, setHasScrolled] = useState(false);
   const [nameReplay, setNameReplay] = useState(0);
@@ -163,9 +192,7 @@ export default function HomePage() {
     <main>
       <header className={`site-header${hasScrolled ? ' site-header--scrolled' : ''}`}>
         <a href="#" className="site-header__name" aria-label="Kent Brought" onClick={() => setNameReplay(count => count + 1)}>
-          <span key={nameReplay} className="site-header__wordmark" aria-hidden="true" data-name="KENT BROUGHT">
-            <span className="site-header__word">KENT</span>{' '}<span className="site-header__word">BROUGHT</span>
-          </span>
+          <HeaderNameHighlight key={nameReplay} />
         </a>
       </header>
 

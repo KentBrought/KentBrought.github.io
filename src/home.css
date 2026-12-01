@@ -143,21 +143,16 @@
         .site-header__wordmark {
             position: relative;
             display: inline-block;
-            --name-cycle: 7.5s;
             color: #b2ada3;
         }
 
-        .site-header__word {
-            animation: name-word-highlight var(--name-cycle) ease-in-out infinite;
-        }
-
-        .site-header__word:last-child {
-            animation-delay: calc(var(--name-cycle) * .14);
+        .site-header__wordmark[data-effect="letters"] .site-header__letter {
+            animation: name-letter-highlight .72s ease-in-out;
+            animation-delay: calc(var(--letter-index) * 190ms);
         }
 
         .site-header__wordmark::before,
         .site-header__wordmark::after {
-            content: attr(data-name);
             position: absolute;
             inset: 0;
             pointer-events: none;
@@ -168,32 +163,29 @@
             background-size: 250% 100%;
         }
 
-        .site-header__wordmark::before {
+        .site-header__wordmark[data-effect="silver"]::before {
+            content: attr(data-name);
             z-index: 1;
             background-image: linear-gradient(105deg, transparent 45%, #d8d8d8 48%, #fff 50%, #d8d8d8 52%, transparent 55%);
             filter: drop-shadow(0 0 4px #ffffffeb) drop-shadow(0 0 9px #ffffff7a);
-            animation: name-silver-sweep var(--name-cycle) linear infinite;
+            animation: name-sweep 2.7s linear both;
         }
 
-        .site-header__wordmark::after {
+        .site-header__wordmark[data-effect="amber"]::after {
+            content: attr(data-name);
             background-image: linear-gradient(105deg, transparent 40%, #ffae5b 47%, #fff0d1 50%, #ffae5b 53%, transparent 60%);
             filter: drop-shadow(0 0 3px #ffbb77) drop-shadow(0 0 7px #ff8e37a6);
-            animation: name-amber-sweep var(--name-cycle) linear infinite;
+            animation: name-sweep 2.85s linear both;
         }
 
-        @keyframes name-silver-sweep {
+        @keyframes name-sweep {
             from { background-position: 100% 50%; }
-            31%, to { background-position: 0% 50%; }
+            to { background-position: 0% 50%; }
         }
 
-        @keyframes name-word-highlight {
-            0%, 30%, 51%, 100% { color: inherit; text-shadow: none; }
-            36%, 44% { color: #fff; text-shadow: 0 0 5px #ffffff99; }
-        }
-
-        @keyframes name-amber-sweep {
-            0%, 64% { background-position: 100% 50%; }
-            97%, to { background-position: 0% 50%; }
+        @keyframes name-letter-highlight {
+            0%, 100% { color: inherit; text-shadow: none; }
+            40%, 60% { color: #fff; text-shadow: 0 0 5px #ffffff99; }
         }
 
         /* Social Media Icons */
