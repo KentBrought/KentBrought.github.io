@@ -140,22 +140,55 @@
             color: #e6e1d7;
         }
 
-        @keyframes name-glisten {
-            0%, 40%, 100% {
-                color: #aaa69e;
-                text-shadow: none;
-            }
-            14%, 20% {
-                color: #fff;
-                text-shadow: 0 0 2px #fff, 0 0 7px #ffe1a3, 0 0 13px #ffd17b99;
-            }
+        .site-header__wordmark {
+            position: relative;
+            display: inline-block;
+            --glint-duration: 2.6s;
+            --glint-repeats: infinite;
         }
 
-        @media (prefers-reduced-motion: no-preference) {
-            .site-header__letter {
-                animation: name-glisten 2.8s ease-in-out infinite both;
-                animation-delay: calc(var(--letter-index) * 100ms - 280ms);
-            }
+        .site-header__letter {
+            animation: name-glisten var(--glint-duration) ease-in-out var(--glint-repeats) backwards;
+            animation-delay: calc(var(--letter-index) * 155ms - 300ms);
+        }
+
+        .site-header__spark {
+            position: absolute;
+            pointer-events: none;
+            width: .86em;
+            height: .86em;
+            top: .22em;
+            left: 95%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(closest-side, #ffe19bb3, transparent);
+            filter: drop-shadow(0 0 3px #ffe2a0);
+            animation: name-spark var(--glint-duration) linear var(--glint-repeats);
+        }
+
+        .site-header__spark::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #fff9e7;
+            clip-path: polygon(50% 0, 59% 39%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 39%);
+        }
+
+        @keyframes name-glisten {
+            0%, 34%, 100% { color: #b2ada3; text-shadow: none; }
+            7%, 22% { color: #ffe0a2; text-shadow: 0 0 5px #ffc76f99; }
+            12%, 16% { color: #fff; text-shadow: 0 0 2px #fff, 0 0 8px #ffe1a3, 0 0 14px #ffbf58aa; }
+        }
+
+        @keyframes name-spark {
+            0% { left: 3%; opacity: .85; }
+            8% { opacity: 1; }
+            70% { left: 97%; opacity: 1; }
+            83%, 100% { left: 97%; opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .site-header__wordmark { --glint-repeats: 1; }
+            .site-header__wordmark[data-replay="false"] > span { animation: none; }
         }
 
         /* Social Media Icons */
