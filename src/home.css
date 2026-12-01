@@ -147,13 +147,8 @@
         }
 
         .site-header__wordmark[data-effect="letters"] .site-header__letter {
-            animation: name-letter-highlight .95s ease-in-out;
+            animation: name-letter-highlight .95s ease-in-out both;
             animation-delay: calc(var(--letter-index) * 265ms);
-        }
-
-        .site-header__wordmark[data-effect="words"] .site-header__letter {
-            animation: name-word-hold 1.5s ease-in-out both;
-            animation-delay: calc(var(--word-index) * 2.4s);
         }
 
         .site-header__wordmark[data-effect="silver"]::before {
@@ -173,7 +168,7 @@
         }
 
         .site-header__wordmark[data-effect="amber"] {
-            animation: name-ember-glow 4.8s ease-in-out;
+            animation: name-ember-glow 8s ease-in-out;
         }
 
         @keyframes name-sweep {
@@ -182,11 +177,6 @@
         }
 
         @keyframes name-letter-highlight {
-            0%, 100% { color: inherit; text-shadow: none; }
-            40%, 60% { color: #fff; text-shadow: 0 0 5px #ffffff99; }
-        }
-
-        @keyframes name-word-hold {
             from { color: inherit; text-shadow: none; }
             to { color: #fff; text-shadow: 0 0 5px #ffffff99; }
         }
