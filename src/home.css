@@ -147,8 +147,8 @@
         }
 
         .site-header__wordmark[data-effect="letters"] .site-header__letter {
-            animation: name-letter-highlight .95s ease-in-out both;
-            animation-delay: calc(var(--letter-index) * 265ms);
+            animation: name-letter-highlight 300ms ease-out both;
+            animation-delay: calc(var(--letter-index) * 680ms);
         }
 
         .site-header__wordmark[data-effect="silver"]::before {
@@ -168,7 +168,7 @@
         }
 
         .site-header__wordmark[data-effect="amber"] {
-            animation: name-ember-glow 8s ease-in-out;
+            animation: name-gold-glow 8s ease-in-out;
         }
 
         @keyframes name-sweep {
@@ -177,14 +177,15 @@
         }
 
         @keyframes name-letter-highlight {
-            from { color: inherit; text-shadow: none; }
-            to { color: #fff; text-shadow: 0 0 5px #ffffff99; }
+            from { color: #9d998f; text-shadow: none; }
+            55% { color: #fff; text-shadow: 0 0 2px #fff, 0 0 8px #ffffffbd; }
+            to { color: #fff; text-shadow: 0 0 4px #ffffff80; }
         }
 
-        @keyframes name-ember-glow {
+        @keyframes name-gold-glow {
             0%, 100% { color: #b2ada3; text-shadow: none; }
-            30%, 72% { color: #ffa04f; text-shadow: 0 0 3px #ff9138, 0 0 9px #ed5c19a8; }
-            50% { color: #ffc27a; text-shadow: 0 0 2px #ffb55b, 0 0 7px #ff751c, 0 0 16px #ff4f09bb; }
+            30%, 72% { color: #f5d072; text-shadow: 0 0 3px #ffdb76, 0 0 9px #e8aa49a8; }
+            50% { color: #ffebad; text-shadow: 0 0 2px #ffe6a0, 0 0 7px #ffdb76, 0 0 16px #e9aa48bb; }
         }
 
         /* Social Media Icons */

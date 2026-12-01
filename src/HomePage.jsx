@@ -84,7 +84,7 @@ function HeaderNameHighlight() {
     // The sweep and pulse finish on the wordmark. Text highlights finish on its last letter.
     if (event.target !== event.currentTarget && event.target !== event.currentTarget.lastElementChild) return;
 
-    const pauseMs = 4000 + Math.random() * 4000;
+    const pauseMs = 24000 + Math.random() * 16000;
     pauseTimer.current = window.setTimeout(() => {
       setPass(drawNameEffect(remaining, effect));
     }, pauseMs);
