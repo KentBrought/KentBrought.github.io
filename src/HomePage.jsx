@@ -65,29 +65,38 @@ function TimelineMediaPair({ logo, logoAlt, screenshot, screenshotAlt, reverse =
 }
 
 const headerName = 'KENT BROUGHT';
-const nameEffects = ['silver', 'letters', 'amber'];
+const surnameStart = headerName.indexOf(' ') + 1;
+const nameEffects = ['silver', 'letters', 'words', 'amber'];
+
+function drawNameEffect(remaining, previous) {
+  const pool = remaining.length ? remaining : nameEffects;
+  const choices = pool.filter(effect => effect !== previous);
+  const effect = choices[Math.floor(Math.random() * choices.length)];
+  return { effect, remaining: pool.filter(candidate => candidate !== effect) };
+}
 
 function HeaderNameHighlight() {
-  const [effectIndex, setEffectIndex] = useState(0);
+  const [{ effect, remaining }, setPass] = useState(() => drawNameEffect(nameEffects));
   const pauseTimer = useRef(null);
 
   useEffect(() => () => window.clearTimeout(pauseTimer.current), []);
 
   function queueNextEffect(event) {
-    // Sweeps finish on the wordmark; the letter pass finishes on its last letter.
+    // The sweep and pulse finish on the wordmark. Text highlights finish on its last letter.
     if (event.target !== event.currentTarget && event.target !== event.currentTarget.lastElementChild) return;
 
-    const pauseMs = 1200 + Math.random() * 2400;
+    const pauseMs = 4000 + Math.random() * 4000;
     pauseTimer.current = window.setTimeout(() => {
-      setEffectIndex(index => (index + 1) % nameEffects.length);
+      setPass(drawNameEffect(remaining, effect));
     }, pauseMs);
   }
 
   return (
     <span className="site-header__wordmark" aria-hidden="true" data-name={headerName}
-      data-effect={nameEffects[effectIndex]} onAnimationEnd={queueNextEffect}>
+      data-effect={effect} onAnimationEnd={queueNextEffect}>
       {Array.from(headerName, (letter, index) => letter === ' ' ? ' ' : (
-        <span key={index} className="site-header__letter" style={{ '--letter-index': index }}>{letter}</span>
+        <span key={index} className="site-header__letter"
+          style={{ '--letter-index': index, '--word-index': index < surnameStart ? 0 : 1 }}>{letter}</span>
       ))}
     </span>
   );
