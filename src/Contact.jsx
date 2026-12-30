@@ -150,6 +150,69 @@ function CopyButton({ active = true, footer = false, envelope = false, onReveal,
   );
 }
 
+function hasAddressSelection() {
+  const field = document.activeElement;
+  return field?.matches('.site-header__address input') && field.selectionStart !== field.selectionEnd;
+}
+
+function HeaderAddress({ active, motion, onDismiss, inputRef, inert }) {
+  const [pointerFocus, setPointerFocus] = useState(false);
+  const pendingSelection = useRef(null);
+
+  function extendSelection(event) {
+    if (event.buttons !== 1) return;
+    pendingSelection.current = null;
+    const field = event.currentTarget;
+    const { left, right } = field.getBoundingClientRect();
+    if (event.clientX >= left && event.clientX <= right) return;
+
+    // WebKit can collapse a drag past the edge after handling the mouse move.
+    const anchor = field.selectionDirection === 'backward' ? field.selectionEnd : field.selectionStart;
+    const extend = event.clientX < left
+      ? () => field.setSelectionRange(0, anchor, 'backward')
+      : () => field.setSelectionRange(anchor, email.length, 'forward');
+    pendingSelection.current = extend;
+    requestAnimationFrame(() => {
+      if (pendingSelection.current === extend && document.activeElement === field) extend();
+    });
+  }
+
+  return (
+    <span className="site-header__address" inert={inert}>
+      <Wordmark text={email} active={active && motion} startWithSilver />
+      <input ref={inputRef} readOnly value={email} aria-label="Email address"
+        aria-description="Select text to copy or press Escape to hide."
+        data-pointer-focus={pointerFocus || undefined}
+        onPointerDown={event => {
+          pendingSelection.current = null;
+          setPointerFocus(true);
+          if (event.pointerType === 'mouse' && event.button === 0) {
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }
+        }}
+        onMouseMove={extendSelection}
+        onMouseUp={() => {
+          pendingSelection.current?.();
+          pendingSelection.current = null;
+        }}
+        onBlur={event => {
+          pendingSelection.current = null;
+          setPointerFocus(false);
+          event.currentTarget.setSelectionRange(0, 0);
+        }}
+        onClick={event => {
+          if (!hasAddressSelection()) onDismiss(event);
+        }}
+        onKeyDown={event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            onDismiss(event);
+          }
+        }} />
+    </span>
+  );
+}
+
 export function SiteHeader() {
   const [hasScrolled, setHasScrolled] = useState(false);
   const [fontReady, setFontReady] = useState(false);
@@ -223,13 +286,15 @@ export function SiteHeader() {
           const { left, right } = previous.getBoundingClientRect();
           if (event.clientX >= left && event.clientX <= right) return;
         }
-        if (region === 'preview' && right) return;
+        if (event.buttons || hasAddressSelection() || (region === 'preview' && right)) return;
         changeMode(region);
       },
       onPointerLeave(event) {
         if (event.pointerType !== 'mouse' || !mode) return;
         window.clearTimeout(leaveTimer.current);
-        leaveTimer.current = window.setTimeout(() => changeMode(null), 100);
+        leaveTimer.current = window.setTimeout(() => {
+          if (!hasAddressSelection()) changeMode(null);
+        }, 100);
       },
     };
   }
@@ -249,20 +314,14 @@ export function SiteHeader() {
           <Wordmark text="KENT BROUGHT" active={motion} />
         </button>
         <div className="site-header__email" inert={!centered}>
-          <button type="button" className="site-header__address" ref={centerAddress}
-            aria-label={`${email}, hide email address`} onClick={dismissAddress}>
-            <Wordmark text={email} active={centered && motion} startWithSilver />
-          </button>
+          <HeaderAddress inputRef={centerAddress} active={centered} motion={motion} onDismiss={dismissAddress} />
           <CopyButton active={centered} />
         </div>
       </div>
       <div className="site-header__right" inert={centered && narrow} {...hover('preview')}>
         <CopyButton active={mode === 'armed'} buttonRef={rightButton}
           envelope={mode !== 'armed'} onReveal={() => changeMode('armed')} />
-        <button type="button" className="site-header__address" inert={!right}
-          aria-label={`${email}, hide email address`} onClick={dismissAddress}>
-          <Wordmark text={email} active={right && motion} startWithSilver />
-        </button>
+        <HeaderAddress inert={!right} active={right} motion={motion} onDismiss={dismissAddress} />
       </div>
     </header>
   );

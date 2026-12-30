@@ -137,12 +137,14 @@
         }
 
         .site-header button,
+        .site-header__address input,
         .footer-mail button,
         .footer-mail a {
             -webkit-tap-highlight-color: transparent;
         }
 
         .site-header button:focus-visible,
+        .site-header__address input:focus-visible,
         .footer-mail :focus-visible {
             outline: 1px solid #b2ada3;
             outline-offset: 2px;
@@ -220,6 +222,10 @@
         }
 
         .site-header__address {
+            position: relative;
+            display: grid;
+            place-items: center;
+            height: 44px;
             font-family: 'Cormorant', Georgia, serif;
             font-weight: 600;
             font-size: min(21px, calc((100vw - 100px) / 11.5));
@@ -228,6 +234,31 @@
             color: #b2ada3;
             text-transform: none;
             white-space: nowrap;
+        }
+
+        /* The wordmark paints the animated letters. The read-only field provides native selection. */
+        .site-header__address input {
+            position: absolute;
+            inset: 0 0 0 -8px;
+            z-index: 1;
+            width: calc(100% + 8px);
+            height: 100%;
+            padding-left: 8px;
+            border: 0;
+            background: none;
+            color: transparent;
+            font: inherit;
+            letter-spacing: inherit;
+            cursor: text;
+        }
+
+        .site-header__address input::selection {
+            color: transparent;
+            background-color: rgb(242 220 167 / 25%);
+        }
+
+        .site-header__address input[data-pointer-focus] {
+            outline: none;
         }
 
         .site-header[data-email-font="fallback"] .site-header__address {
