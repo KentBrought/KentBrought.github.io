@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { FooterMail, SiteHeader } from './Contact';
 import './home.css';
 import ZenithArchive from './ZenithArchive';
 import ArtifactFeature from './ArtifactFeature';
@@ -64,55 +65,7 @@ function TimelineMediaPair({ logo, logoAlt, screenshot, screenshotAlt, reverse =
   );
 }
 
-const headerName = 'KENT BROUGHT';
-const nameEffects = ['silver', 'letters', 'amber'];
-
-function drawNameEffect(remaining, previous) {
-  const pool = remaining.length ? remaining : nameEffects;
-  const choices = pool.filter(effect => effect !== previous);
-  const effect = choices[Math.floor(Math.random() * choices.length)];
-  return { effect, remaining: pool.filter(candidate => candidate !== effect) };
-}
-
-function HeaderNameHighlight() {
-  const [{ effect, remaining }, setPass] = useState({ effect: null, remaining: nameEffects });
-  const pauseTimer = useRef(null);
-
-  useEffect(() => {
-    pauseTimer.current = window.setTimeout(() => setPass(drawNameEffect(nameEffects)), 6000);
-    return () => window.clearTimeout(pauseTimer.current);
-  }, []);
-
-  function queueNextEffect(event) {
-    // The sweep and pulse finish on the wordmark. Text highlights finish on its last letter.
-    if (event.target !== event.currentTarget && event.target !== event.currentTarget.lastElementChild) return;
-
-    const pauseMs = 12000 + Math.random() * 8000;
-    pauseTimer.current = window.setTimeout(() => {
-      setPass(drawNameEffect(remaining, effect));
-    }, pauseMs);
-  }
-
-  return (
-    <span className="site-header__wordmark" aria-hidden="true" data-name={headerName}
-      data-effect={effect} onAnimationEnd={queueNextEffect}>
-      {Array.from(headerName, (letter, index) => letter === ' ' ? ' ' : (
-        <span key={index} className="site-header__letter" style={{ '--letter-index': index }}>{letter}</span>
-      ))}
-    </span>
-  );
-}
-
 export default function HomePage() {
-  const [hasScrolled, setHasScrolled] = useState(false);
-
-  useEffect(() => {
-    const updateHeader = () => setHasScrolled(window.scrollY > 16);
-    updateHeader();
-    window.addEventListener('scroll', updateHeader, { passive: true });
-    return () => window.removeEventListener('scroll', updateHeader);
-  }, []);
-
   useEffect(() => {
     const revealTargets = document.querySelectorAll('.timeline-era, .experience-item, .project-item');
     const backdropTargets = document.querySelectorAll('.section-backdrop, .award-backdrop');
@@ -199,11 +152,7 @@ export default function HomePage() {
 
   return (
     <main>
-      <header className={`site-header${hasScrolled ? ' site-header--scrolled' : ''}`}>
-        <a href="#" className="site-header__name" aria-label="Kent Brought">
-          <HeaderNameHighlight />
-        </a>
-      </header>
+      <SiteHeader />
 
       <ArtifactFeature />
 
@@ -555,7 +504,8 @@ export default function HomePage() {
           {/* Footer */}      
           <footer>      
               <div className="container">      
-                  <div className="footer-social-links" aria-label="Social media links">
+                  <div className="footer-social-links" aria-label="Contact and social media links">
+                      <FooterMail />
                       <a href="https://www.linkedin.com/in/kent-brought/" target="_blank" rel="noopener noreferrer" className="social-link">LinkedIn</a>
                       <a href="https://github.com/KentBrought" target="_blank" rel="noopener noreferrer" className="social-link">GitHub</a>
                       <a href="https://www.instagram.com/kent.brought/" target="_blank" rel="noopener noreferrer" className="social-link">Instagram</a>
