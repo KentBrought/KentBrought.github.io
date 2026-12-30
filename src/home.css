@@ -170,6 +170,12 @@
             width: max-content;
         }
 
+        /* Let the wrapper hold hover until the address starts to appear. */
+        .site-header__email:not([inert]) .site-header__address {
+            pointer-events: auto;
+            transition: pointer-events 0s 0.12s allow-discrete;
+        }
+
         .site-header__right .site-header__address {
             position: absolute;
             top: 0;
@@ -2032,7 +2038,8 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .site-header *, .site-header::before, .footer-mail * {
+            /* Keep the contact fades. Wordmark already skips its moving effects. */
+            .site-header::before, .footer-mail * {
                 transition: none !important;
             }
         }

@@ -218,7 +218,11 @@ export function SiteHeader() {
         if (event.pointerType !== 'mouse' || !window.matchMedia('(any-hover: hover)').matches) return;
         window.clearTimeout(leaveTimer.current);
         // On narrow screens dismissal can reveal the other trigger under a stationary mouse.
-        if (event.relatedTarget?.closest?.('[inert]')) return;
+        const previous = event.relatedTarget?.closest?.('[inert]');
+        if (previous) {
+          const { left, right } = previous.getBoundingClientRect();
+          if (event.clientX >= left && event.clientX <= right) return;
+        }
         if (region === 'preview' && right) return;
         changeMode(region);
       },
